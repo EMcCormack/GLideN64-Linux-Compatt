@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <cstring>
 #include <algorithm>
 
 #define tx_swprintf	snprintf

@@ -1,7 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <cwchar>
+#include <cstring>
 #include "Log.h"
 #include "PluginAPI.h"
 #include "wst.h"
@@ -12,16 +12,9 @@ void LOG(u16 type, const char * format, ...) {
 
 	char logPath[PLUGIN_PATH_SIZE + 16];
 	api().GetUserDataPath(logPath);
-	strcat_s(logPath, "/gliden64.log");
+	strcat(logPath, "/gliden64.log");
 
-#ifdef OS_WINDOWS
 	FILE *dumpFile = fopen(logPath, "a+");
-#else
-	constexpr size_t bufSize = PLUGIN_PATH_SIZE * 6;
-	char cbuf[bufSize];
-	wcstombs(cbuf, logPath, bufSize);
-	FILE *dumpFile = fopen(cbuf, "a+");
-#endif //OS_WINDOWS
 
 	if (dumpFile == nullptr)
 		return;

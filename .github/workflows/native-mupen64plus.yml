@@ -1,0 +1,26 @@
+name: Native Mupen64Plus Linux build
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        compiler:
+          - { c: gcc, cxx: g++ }
+          - { c: clang, cxx: clang++ }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libgl1-mesa-dev libx11-dev libfreetype-dev libpng-dev zlib1g-dev
+      - name: Configure
+        run: cmake -S src -B build-native -G Ninja -DMUPENPLUSAPI=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=${{ matrix.compiler.c }} -DCMAKE_CXX_COMPILER=${{ matrix.compiler.cxx }}
+      - name: Build
+        run: cmake --build build-native --parallel 2
+      - name: Check plugin loading and ABI
+        run: python3 tests/check-plugin.py build-native/plugin/Release/mupen64plus-video-GLideN64.so

@@ -1,6 +1,7 @@
 #include <assert.h>
 #include <cstdlib>
 #include "Config.h"
+#include "Combiner.h"
 #include "RSP.h"
 #include "VI.h"
 #include "Graphics/Context.h"
@@ -120,6 +121,10 @@ bool DisplayWindow::resizeWindow()
 		_start();
 	updateScale();
 	m_drawer._initData();
+#ifdef MUPENPLUSAPI
+	// _destroyData invalidates the shaders while the loaded microcode stays current.
+	Combiner_Init();
+#endif
 	m_bResizeWindow = false;
 	return true;
 }

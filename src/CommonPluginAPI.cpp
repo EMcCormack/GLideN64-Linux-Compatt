@@ -80,6 +80,7 @@ EXPORT void CALL FBWList(FrameBufferModifyEntry *plist, unsigned int size)
 }
 #endif
 
+#ifndef MUPENPLUSAPI
 char gPluginConfigDir[MAX_PATH]{};
 namespace Zilmar
 {
@@ -170,8 +171,10 @@ extern "C" EXPORT void CALL PluginLoaded(void)
             *gPluginConfigDir = '\0';
     }
 }
+#endif
 }
 
+#ifndef MUPENPLUSAPI
 uint32_t QueryRdramSize()
 {
     if (!Zilmar::Set_RdramSize)
@@ -179,3 +182,4 @@ uint32_t QueryRdramSize()
 
     return Zilmar::GetSystemSetting(Zilmar::Set_RdramSize) - 1;
 }
+#endif
