@@ -189,7 +189,9 @@ void Config::resetToDefaults()
 
 	debug.dumpMode = 0;
 
-#if notyet
+#if !defined(OS_WINDOWS)
+	angle.renderer = arOpenGL;
+#elif notyet
 	angle.renderer = arAdaptive;
 #else
 	angle.renderer = arDirectX11;
@@ -207,11 +209,15 @@ bool isHWLightingAllowed()
 
 static bool isWine(void)
 {
+#ifdef OS_WINDOWS
 	HMODULE ntdll = GetModuleHandle(L"ntdll.dll");
 	if (!ntdll)
 		return false;
 
 	return NULL != GetProcAddress(ntdll, "wine_get_version");
+#else
+	return false;
+#endif
 }
 
 void Config::validate()

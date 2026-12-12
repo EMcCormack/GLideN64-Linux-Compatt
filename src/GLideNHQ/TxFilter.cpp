@@ -633,13 +633,7 @@ TxFilter::dmptx(uint8 *src, int width, int height, int rowStridePixel,
 			tmpbuf.append(wbuf);
 		}
 
-#ifdef OS_WINDOWS
-		if ((fp = fopen(tmpbuf.c_str(), wst("wb"))) != nullptr) {
-#else
-		char cbuf[MAX_PATH];
-		wcstombs(cbuf, tmpbuf.c_str(), MAX_PATH);
-		if ((fp = fopen(cbuf, "wb")) != nullptr) {
-#endif
+		if ((fp = fopen(tmpbuf.c_str(), "wb")) != nullptr) {
 			_txImage->writePNG(src, fp, width, height, (rowStridePixel << 2), graphics::internalcolorFormat::RGBA8);
 			fclose(fp);
 			return 1;

@@ -213,9 +213,9 @@ bool getFontFileName(char * _strName)
 	sprintf(_strName, "/usr/share/fonts/truetype/freefont/%s", config.font.name.c_str());
 #endif
 #ifdef MUPENPLUSAPI
-	if (!osal_path_existsA(_strName)) {
+	if (!osal_path_exists(_strName)) {
 		const char * fontPath = ConfigGetSharedDataFilepath("font.ttf");
-		if (osal_path_existsA(fontPath))
+		if (fontPath != nullptr && osal_path_exists(fontPath))
 			strncpy(_strName, fontPath, PLUGIN_PATH_SIZE);
 	}
 #endif

@@ -160,15 +160,15 @@ bool Config_SetDefault()
 	assert(res == M64ERR_SUCCESS);
 	res = ConfigSetDefaultBool(g_configVideoGliden64, "txSaveCache", config.textureFilter.txSaveCache, "Save texture cache to hard disk.");
 	assert(res == M64ERR_SUCCESS);
-	// Convert to multibyte
+	// Configuration paths use UTF-8 strings.
 	char txPath[PLUGIN_PATH_SIZE * 2];
-	wcstombs(txPath, config.textureFilter.txPath, PLUGIN_PATH_SIZE * 2);
+	snprintf(txPath, sizeof(txPath), "%s", config.textureFilter.txPath);
 	res = ConfigSetDefaultString(g_configVideoGliden64, "txPath", txPath, "Path to folder with hi-res texture packs.");
 	assert(res == M64ERR_SUCCESS);
-	wcstombs(txPath, config.textureFilter.txCachePath, PLUGIN_PATH_SIZE * 2);
+	snprintf(txPath, sizeof(txPath), "%s", config.textureFilter.txCachePath);
 	res = ConfigSetDefaultString(g_configVideoGliden64, "txCachePath", txPath, "Path to folder where plugin saves texture cache files.");
 	assert(res == M64ERR_SUCCESS);
-	wcstombs(txPath, config.textureFilter.txDumpPath, PLUGIN_PATH_SIZE * 2);
+	snprintf(txPath, sizeof(txPath), "%s", config.textureFilter.txDumpPath);
 	res = ConfigSetDefaultString(g_configVideoGliden64, "txDumpPath", txPath, "Path to folder where plugin saves dumped textures.");
 	assert(res == M64ERR_SUCCESS);
 
@@ -423,9 +423,9 @@ void Config_LoadConfig()
 	config.textureFilter.txForce16bpp = ConfigGetParamBool(g_configVideoGliden64, "txForce16bpp");
 	config.textureFilter.txCacheCompression = ConfigGetParamBool(g_configVideoGliden64, "txCacheCompression");
 	config.textureFilter.txSaveCache = ConfigGetParamBool(g_configVideoGliden64, "txSaveCache");
-	::mbstowcs(config.textureFilter.txPath, ConfigGetParamString(g_configVideoGliden64, "txPath"), PLUGIN_PATH_SIZE);
-	::mbstowcs(config.textureFilter.txCachePath, ConfigGetParamString(g_configVideoGliden64, "txCachePath"), PLUGIN_PATH_SIZE);
-	::mbstowcs(config.textureFilter.txDumpPath, ConfigGetParamString(g_configVideoGliden64, "txDumpPath"), PLUGIN_PATH_SIZE);
+	snprintf(config.textureFilter.txPath, sizeof(config.textureFilter.txPath), "%s", ConfigGetParamString(g_configVideoGliden64, "txPath"));
+	snprintf(config.textureFilter.txCachePath, sizeof(config.textureFilter.txCachePath), "%s", ConfigGetParamString(g_configVideoGliden64, "txCachePath"));
+	snprintf(config.textureFilter.txDumpPath, sizeof(config.textureFilter.txDumpPath), "%s", ConfigGetParamString(g_configVideoGliden64, "txDumpPath"));
 
 	//#Font settings
 	config.font.name = ConfigGetParamString(g_configVideoGliden64, "fontName");

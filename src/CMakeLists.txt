@@ -1,8 +1,10 @@
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.10)
 
 if ((${CMAKE_VERSION} VERSION_EQUAL 3.9) OR (${CMAKE_VERSION} VERSION_GREATER 3.9))
   cmake_policy(SET CMP0069 NEW)
 endif()
+
+option(USE_SYSTEM_LIBS "Use system PNG and zlib instead of bundled libraries" ${UNIX})
 
 option(EGL "Set to ON if targeting an EGL device" ${EGL})
 option(PANDORA "Set to ON if targeting an OpenPandora" ${PANDORA})
@@ -13,6 +15,16 @@ option(VERO4K "Set to ON if targeting a Vero4k" ${VERO4K})
 
 project( GLideN64 )
 
+execute_process(COMMAND git rev-parse --short HEAD
+  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+  OUTPUT_VARIABLE GLIDEN64_REVISION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+if(NOT GLIDEN64_REVISION)
+  set(GLIDEN64_REVISION "unknown")
+endif()
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/Revision.h"
+  "#define PLUGIN_REVISION \"${GLIDEN64_REVISION}\"\n#define PLUGIN_REVISION_W L\"${GLIDEN64_REVISION}\"\n")
+include_directories("${CMAKE_CURRENT_BINARY_DIR}")
+
 set(GLideN64_SOURCES
   3DMath.cpp
   Combiner.cpp
@@ -20,7 +32,7 @@ set(GLideN64_SOURCES
   CommonPluginAPI.cpp
   Config.cpp
   convert.cpp
-  CRC32.cpp
+  CRC_OPT.cpp
   DebugDump.cpp
   Debugger.cpp
   DepthBuffer.cpp
@@ -87,6 +99,7 @@ set(GLideN64_SOURCES
   uCodes/F3DDKR.cpp
   uCodes/F3DEX.cpp
   uCodes/F3DAM.cpp
+  uCodes/F3DEX3.cpp
   uCodes/F3DEX2.cpp
   uCodes/F3DEX2ACCLAIM.cpp
   uCodes/F3DEX2CBFD.cpp
@@ -259,14 +272,14 @@ endif(VEC4_OPT)
 
 if(CRC_ARMV8)
   list(REMOVE_ITEM GLideN64_SOURCES
-	CRC32.cpp
+	CRC_OPT.cpp
   )
   list(APPEND GLideN64_SOURCES
 	CRC32_ARMV8.cpp
   )
 elseif(CRC_OPT)
   list(REMOVE_ITEM GLideN64_SOURCES
-        CRC32.cpp
+        CRC_OPT.cpp
   )
   list(APPEND GLideN64_SOURCES
         CRC_OPT.cpp
@@ -337,7 +350,7 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" OR "${CMAKE_CXX_COMPILER_ID}" STREQ
     message("Found compiler version " ${G++_VERSION})
     message(SEND_ERROR "You need at least Clang 3.3 to compile GLideN64!")
   endif()
-  SET(GCC_CPP11_COMPILE_FLAGS "-std=c++11")
+  SET(GCC_CPP11_COMPILE_FLAGS "-std=c++17")
   SET( CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${GCC_CPP11_COMPILE_FLAGS}" )
   if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     SET(GCC_STATIC_LINK_FLAGS "-static-libgcc")
@@ -346,6 +359,9 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" OR "${CMAKE_CXX_COMPILER_ID}" STREQ
 endif()
 
 add_library( ${GLideN64_DLL_NAME} SHARED ${GLideN64_SOURCES})
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set_property(TARGET ${GLideN64_DLL_NAME} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--no-undefined")
+endif()
 
 if( CMAKE_BUILD_TYPE STREQUAL "Debug")
   SET_TARGET_PROPERTIES(

@@ -3,15 +3,16 @@
 #include "mupenplus/GLideN64_mupenplus.h"
 #include "N64.h"
 
+// RSP_Init consumes a mask; newer Mupen64Plus cores report the byte size.
+uint32_t QueryRdramSize()
+{
+    return rdram_size != nullptr ? *rdram_size - 1 : 0;
+}
+
 extern "C" {
 
 EXPORT int CALL RomOpen(void)
 {
-	if (rdram_size != nullptr)
-		RDRAMSize = *rdram_size - 1;
-	else
-		RDRAMSize = 0;
-
 	api().RomOpen();
 	return 1;
 }

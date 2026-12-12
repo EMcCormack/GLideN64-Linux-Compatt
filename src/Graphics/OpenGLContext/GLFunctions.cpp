@@ -12,8 +12,8 @@ void initGLFunctions()
 
 extern "C"
 {
-#ifndef DOWS
-#define GL_APIENTRY __stdcall
+#if defined(OS_WINDOWS) && !defined(DOWS)
+#define GL_APIENTRY APIENTRY
 	void GL_APIENTRY GL_BlendFunc(GLenum sfactor, GLenum dfactor);
 	void GL_APIENTRY GL_BlendColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha);
 	void GL_APIENTRY GL_PixelStorei(GLenum pname, GLint param);
@@ -629,7 +629,7 @@ PFNGLEGLIMAGETARGETTEXTURE2DOESPROC g_glEGLImageTargetTexture2DOES;
 
 void initGLFunctions()
 {
-#ifndef DOWS
+#if defined(OS_WINDOWS) && !defined(DOWS)
 	if (config.angle.renderer == config.arOpenGL)
 #endif
 	{
@@ -641,6 +641,7 @@ void initGLFunctions()
 		void* gles2so = dlopen("/opt/vero3/lib/libGLESv2.so", RTLD_NOW);
 #endif
 
+#if defined(EGL) || defined(OS_IOS) || defined(DOWS)
 		g_glBlendFunc = glBlendFunc;
 		g_glPixelStorei = glPixelStorei;
 		g_glClearColor = glClearColor;
@@ -671,9 +672,12 @@ void initGLFunctions()
 		g_glReadBuffer = glReadBuffer;
 		g_glFinish = glFinish;
 
+#endif
+#if defined(OS_WINDOWS) || defined(EGL) || defined(OS_IOS)
 		GL_GET_PROC_ADR(PFNGLACTIVETEXTUREPROC, glActiveTexture);
 		GL_GET_PROC_ADR(PFNGLBLENDCOLORPROC, glBlendColor);
 
+#endif
 		GL_GET_PROC_ADR(PFNGLCREATESHADERPROC, glCreateShader);
 		GL_GET_PROC_ADR(PFNGLCOMPILESHADERPROC, glCompileShader);
 		GL_GET_PROC_ADR(PFNGLSHADERSOURCEPROC, glShaderSource);
@@ -774,7 +778,7 @@ void initGLFunctions()
 		GL_GET_PROC_ADR(PFNGLDISABLEIPROC, glDisablei);
 		GL_GET_PROC_ADR(PFNGLEGLIMAGETARGETTEXTURE2DOESPROC, glEGLImageTargetTexture2DOES);
 	}
-#ifndef DOWS
+#if defined(OS_WINDOWS) && !defined(DOWS)
 	else
 	{
 		g_glBlendFunc = GL_BlendFunc;

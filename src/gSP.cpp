@@ -516,7 +516,6 @@ void gSPUpdateLookatVectors()
 
 /*---------------------------------Vertex Load------------------------------------*/
 
-static
 void gSPTransformVector(Vec& vtx, Mtx mtx)
 {
 	const float x = vtx[0];
@@ -529,7 +528,6 @@ void gSPTransformVector(Vec& vtx, Mtx mtx)
 	vtx[3] = x * mtx[0][3] + y * mtx[1][3] + z * mtx[2][3] + mtx[3][3];
 }
 
-static
 void gSPInverseTransformVector(Vec& vec, Mtx mtx)
 {
 	const float x = vec[0];

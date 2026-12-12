@@ -19,7 +19,7 @@ TxHiResNoCache::TxHiResNoCache(int maxwidth,
 	, _callback(callback)
 {
 	/* store this for _createFileIndexInDir */
-	strcpy_s(_identc, MAX_PATH, ident);
+	snprintf(_identc, sizeof(_identc), "%s", ident);
 
 	/* lowercase on windows */
 	CORRECTFILENAME(_identc);
@@ -183,8 +183,8 @@ bool TxHiResNoCache::_createFileIndexInDir(tx_wstring directory, bool update)
 		FileIndexEntry entry;
 		entry.fmt = entry.siz = 0;
 
-		strcpy_s(entry.fullfname, MAX_PATH, texturefilename.c_str());
-		strcpy_s(entry.fname, MAX_PATH, foundfilename);
+		snprintf(entry.fullfname, sizeof(entry.fullfname), "%s", texturefilename.c_str());
+		snprintf(entry.fname, sizeof(entry.fname), "%s", foundfilename);
 
 		/* lowercase on windows */
 		CORRECTFILENAME(entry.fname);

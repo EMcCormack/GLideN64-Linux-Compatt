@@ -25,7 +25,11 @@ set(GLideNHQ_SOURCES
 if(MINGW OR PANDORA OR BCMHOST)
   include_directories( ${CMAKE_CURRENT_SOURCE_DIR}/../osal )
 else(MINGW OR PANDORA OR BCMHOST)
-  include_directories( inc ${CMAKE_CURRENT_SOURCE_DIR}/../osal )
+  if(USE_SYSTEM_LIBS)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../osal)
+  else()
+    include_directories(inc ${CMAKE_CURRENT_SOURCE_DIR}/../osal)
+  endif()
 endif(MINGW OR PANDORA OR BCMHOST)
 LINK_DIRECTORIES( ${CMAKE_CURRENT_SOURCE_DIR}/lib )
 

@@ -18,10 +18,15 @@
 #include <bcm_host.h>
 #endif
 
+bool DisplayWindow::m_bToggleFullscreen = false;
+
 class DisplayWindowMupen64plus : public DisplayWindow
 {
 public:
 	DisplayWindowMupen64plus() {}
+    // Mupen64Plus owns the current context; this frontend renders synchronously.
+    void enterContext() override {}
+    void leaveContext() override {}
 
 private:
 	void _setAttributes();

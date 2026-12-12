@@ -340,7 +340,7 @@ void PluginAPI::UpdateScreen()
 		VI_UpdateScreen(regs);
 	});
 #else
-	VI_UpdateScreen();
+	VI_UpdateScreen(regs);
 #endif
 }
 

@@ -15,10 +15,10 @@ using namespace opengl;
 
 extern "C"
 {
-	void __stdcall GL_EnableiOES(GLenum target, GLuint index);
-	void __stdcall GL_DisableiOES(GLenum target, GLuint index);
-	void __stdcall GL_ProgramBinaryOES(GLuint program, GLenum binaryFormat, const void* binary, GLint length);
-	void __stdcall GL_GetProgramBinaryOES(GLuint program, GLsizei bufSize, GLsizei* length, GLenum* binaryFormat, void* binary);
+	void APIENTRY GL_EnableiOES(GLenum target, GLuint index);
+	void APIENTRY GL_DisableiOES(GLenum target, GLuint index);
+	void APIENTRY GL_ProgramBinaryOES(GLuint program, GLenum binaryFormat, const void* binary, GLint length);
+	void APIENTRY GL_GetProgramBinaryOES(GLuint program, GLsizei bufSize, GLsizei* length, GLenum* binaryFormat, void* binary);
 }
 
 int gNumericVersionOverride = 0;
